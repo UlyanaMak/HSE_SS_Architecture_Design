@@ -1,0 +1,115 @@
+@startuml usecase-conf
+
+left to right direction
+
+
+skinparam linetype ortho
+skinparam packageStyle rectangle
+skinparam nodesep 60
+skinparam ranksep 90
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+
+
+
+actor "Организатор" as O
+actor "Докладчик" as Sp
+actor "Участник" as P
+actor "Сотрудник мероприятия" as St
+actor "Внешний почтовый сервис" as E
+
+rectangle "Система управления конференциями" {
+
+    together {
+        usecase "UC-01 [FR-01]\nРегистрация учётной записи" as UC01
+        usecase "UC-02 [FR-02]\nВход в систему" as UC02
+        usecase "UC-03 [FR-03]\nРазграничение доступа" as UC03
+    }
+
+    together {
+        usecase "UC-04 [FR-04, FR-05]\nУправление конференциями\nи их оформлением" as UC04
+        usecase "UC-05 [FR-06]\nИзменение расписания" as UC05
+        usecase "UC-08 [FR-10]\nОтправка уведомлений" as UC08
+    }
+
+    together {
+        usecase "UC-06 [FR-07, FR-08]\nУправление информацией\nо выступлении" as UC06
+        usecase "UC-09 [FR-11]\nЗагрузка презентации" as UC09
+    }
+
+    together {
+        usecase "UC-07 [FR-09]\nПросмотр расписания" as UC07
+        usecase "UC-10 [FR-12]\nПросмотр презентаций" as UC10
+    }
+
+    together {
+        usecase "UC-11 [FR-13]\nСоздание голосования" as UC11
+        usecase "UC-12 [FR-14]\nУчастие в голосовании" as UC12
+        usecase "UC-13 [FR-15]\nПросмотр результатов\nголосований" as UC13
+    }
+
+    together {
+        usecase "UC-14 [FR-16]\nОценка конференции" as UC14
+        usecase "UC-15 [FR-17]\nПросмотр результатов оценок" as UC15
+    }
+}
+
+
+' Регистрация — FR-01
+Sp -- UC01
+P -- UC01
+St -- UC01
+
+' Вход — FR-02
+O -- UC02
+Sp -- UC02
+P -- UC02
+St -- UC02
+
+' Разграничение доступа — FR-03
+O -- UC03
+Sp -- UC03
+P -- UC03
+St -- UC03
+
+' Управление конференциями — FR-04, FR-05
+O -- UC04
+
+' Изменение расписания — FR-06
+O -- UC05
+St -- UC05
+
+' Уведомления — FR-10
+P -- UC08
+E -- UC08
+
+' Управление выступлениями — FR-07, FR-08, FR-11
+Sp -- UC06
+Sp -- UC09
+
+' Просмотр расписания и презентаций — FR-09, FR-12
+P -- UC07
+P -- UC10
+
+' Голосования — FR-13, FR-14, FR-15
+O -- UC11
+St -- UC11
+
+P -- UC12
+
+O -- UC13
+Sp -- UC13
+P -- UC13
+St -- UC13
+
+' Оценка конференции — FR-16, FR-17
+P -- UC14
+O -- UC15
+
+' ==========================================
+' СВЯЗЬ INCLUDE
+' ==========================================
+
+UC05 ..> UC08 : <<include>>
+
+@enduml
